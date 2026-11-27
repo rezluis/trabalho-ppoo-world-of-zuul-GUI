@@ -11,9 +11,9 @@
 
 public class PalavrasComando
 {
-    // um vetor constante que guarda todas as palavras de comandos validas
+    /** Vetor constante que guarda todas as palavras de comandos validas. */
     private static final String[] comandosValidos = {
-        "ir", "sair", "ajuda"
+        "ir", "usar", "explodir", "ajuda", "sair"
     };
 
     /**
@@ -25,7 +25,8 @@ public class PalavrasComando
     }
 
     /**
-     * Verifica se uma dada String eh uma palavra de comando valida. 
+     * Verifica se uma dada String eh uma palavra de comando valida.
+     * @param umaString palavra a verificar (pode ser null).
      * @return true se a string dada eh um comando valido,
      * false se nao eh.
      */
@@ -38,6 +39,10 @@ public class PalavrasComando
         // se chegamos aqui, a string nao foi encontrada nos comandos.
         return false;
     }
+
+    /**
+     * @return todas as palavras de comando, separadas por espaco (para a ajuda).
+     */
     public String getComandosValidos() {
         String comandos = "";
         for (String comando : comandosValidos) {

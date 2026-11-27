@@ -5,7 +5,9 @@ import java.util.Objects;
  * @author David J. Barnes and Michael Kolling and Luiz Merschmann
  */
 public class Posicao {
+    /** Coluna no mapa. */
     private int x;
+    /** Linha no mapa. */
     private int y;
 
     /**
@@ -18,10 +20,16 @@ public class Posicao {
         this.y = y;
     }
 
+    /**
+     * @return coluna no mapa.
+     */
     public int getX() {
         return x;
     }
 
+    /**
+     * @return linha no mapa.
+     */
     public int getY() {
         return y;
     }

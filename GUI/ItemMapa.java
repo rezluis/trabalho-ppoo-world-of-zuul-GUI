@@ -5,6 +5,7 @@
  */
 public abstract class ItemMapa {
 
+    /** Onde o item esta no mapa. */
     private Posicao posicao;
 
     /**
@@ -14,17 +15,24 @@ public abstract class ItemMapa {
         this.posicao = posicao;
     }
 
+    /**
+     * @return posicao do item no mapa.
+     */
     public Posicao getPosicao() {
         return posicao;
     }
 
     /**
      * Altera a posicao do item. Restrito as subclasses que se movem (ex.: Jogador).
+     * @param posicao nova posicao.
      */
     protected void setPosicao(Posicao posicao) {
         this.posicao = posicao;
     }
 
+    /**
+     * @return true se o jogador nao pode passar por este item (ex.: parede).
+     */
     public abstract boolean bloqueiaPassagem();
 
     /**

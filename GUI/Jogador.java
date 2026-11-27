@@ -1,9 +1,10 @@
 /**
- * Representa o jogador
+ * Representa o jogador no mapa (o boneco que anda entre os comodos).
  * @author David J. Barnes and Michael Kolling and Luiz Merschmann
  */
 public class Jogador extends ItemMapa{
 
+    /** Simbolo do jogador; a janela o desenha com a imagem pessoa.png. */
     public static final char SIMBOLO = '@';
 
     /**
@@ -22,11 +23,17 @@ public class Jogador extends ItemMapa{
         setPosicao(novaPosicao);
     }
 
+    /**
+     * @return false: o jogador nao e obstaculo.
+     */
     @Override
     public boolean bloqueiaPassagem() {
         return false;
     }
 
+    /**
+     * @return o simbolo do jogador ('@').
+     */
     @Override
     public char getSimbolo() {
         return SIMBOLO;

@@ -19,7 +19,9 @@
 
 public class Comando
 {
+    /** Primeira palavra (ex.: "ir"), ou null se o comando nao foi reconhecido. */
     private String palavraDeComando;
+    /** Segunda palavra (ex.: "norte"), ou null se nao houver. */
     private String segundaPalavra;
 
     /**

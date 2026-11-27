@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>World of Zuul - Diagrama de Classes</title>
+<!--
+  Diagrama de classes UML do projeto. Para gerar o PDF:
+  chrome --headless --no-pdf-header-footer --print-to-pdf=diagrama-classes.pdf diagrama-classes.html
+  Cada classe e um <div class="classe"> posicionado por data-x / data-y (ou data-abaixo="id,id"),
+  e as relacoes estao na lista RELACOES no script no fim do arquivo.
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1a1a1a; position: relative; }
+  .pacote { position: absolute; border: 2px solid #555; border-radius: 4px; background: #fafafa; }
+  .pacote > .aba { position: absolute; top: -2px; left: -2px; transform: translateY(-100%);
+                   border: 2px solid #555; border-bottom: none; background: #ececec;
+                   padding: 4px 14px; font-weight: 700; font-size: 17px; border-radius: 4px 4px 0 0; }
+  .classe { position: absolute; border: 1.6px solid #222; background: #fff; font-size: 12.5px; z-index: 2; }
+  .classe .nome { text-align: center; padding: 5px 8px 6px; background: #e8eef7; border-bottom: 1.6px solid #222; }
+  .classe .nome b { font-size: 14.5px; }
+  .classe .nome .estereotipo { display: block; font-size: 11.5px; color: #333; }
+  .classe .nome .extra { display: block; font-size: 11px; color: #555; }
+  .classe.abstrata .nome b, .abstrato { font-style: italic; }
+  .classe.interface .nome { background: #eef7ea; }
+  .classe.enum .nome { background: #f7f1e6; }
+  .classe.excecao .nome { background: #f9e9e9; }
+  .classe.externa { border-style: dashed; }
+  .classe.externa .nome { background: #f2f2f2; border-bottom: none; }
+  .classe ul { list-style: none; margin: 0; padding: 4px 8px; border-bottom: 1.6px solid #222;
+               font-family: Consolas, "Courier New", monospace; font-size: 11.8px; line-height: 1.45; }
+  .classe ul:last-child { border-bottom: none; }
+  .classe ul:empty { padding: 3px; }
+  .estatico { text-decoration: underline; }
+  svg#linhas { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; overflow: visible; }
+  svg#linhas text { font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; fill: #1a1a1a;
+                    paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+  #titulo { position: absolute; left: 40px; top: 14px; font-size: 26px; font-weight: 700; }
+  #titulo span { font-size: 15px; font-weight: 400; color: #444; margin-left: 14px; }
+  #legenda { position: absolute; border: 1.6px solid #222; background: #fff; font-size: 12.5px; padding: 8px 12px; z-index: 2; }
+  #legenda h3 { margin: 0 0 6px; font-size: 14px; }
+  #legenda table { border-collapse: collapse; }
+  #legenda td { padding: 2px 8px 2px 0; vertical-align: middle; }
+  #legenda p { margin: 6px 0 0; max-width: 420px; color: #333; }
+</style>
+</head>
+<body>
+
+<div id="titulo">World of Zuul — Diagrama de Classes <span>Interface gráfica (GUI) + jogo (World of Zuul)</span></div>
+
+<div class="pacote" id="pacote-gui"><div class="aba">GUI</div></div>
+<div class="pacote" id="pacote-zuul"><div class="aba">World of Zuul</div></div>
+
+<!-- ======================= Pacote GUI ======================= -->
+
+<div class="classe" id="Principal" data-x="1080" data-y="110" data-w="280">
+  <div class="nome"><b>Principal</b></div>
+  <ul></ul>
+  <ul>
+    <li>- Principal()</li>
+    <li class="estatico">+ main(args: String[]): void</li>
+  </ul>
+</div>
+
+<div class="classe" id="Simulacao" data-x="1000" data-abaixo="Principal" data-w="430">
+  <div class="nome"><b>Simulacao</b></div>
+  <ul>
+    <li class="estatico">- ARQUIVO_CASA: String = "casa.txt"</li>
+    <li class="estatico">- PAUSA_ENTRE_PASSOS: int = 100</li>
+    <li class="estatico">- SEM_CHAVE: String = "—"</li>
+    <li>- jogador: Jogador</li>
+    <li>- janelaSimulacao: JanelaSimulacao</li>
+    <li>- planta: PlantaCasa</li>
+    <li>- mapa: Mapa</li>
+    <li>- heuristica: HeuristicaAEstrela</li>
+    <li>- jogo: Jogo</li>
+    <li>- executor: ExecutorService</li>
+  </ul>
+  <ul>
+    <li>+ Simulacao() «throws ArquivoCasaException»</li>
+    <li>+ iniciar(): void</li>
+    <li>+ exibirMensagem(texto: String): void</li>
+    <li>+ aoMudarDeAmbiente(nomeAmbiente: String): void</li>
+    <li>- receberComando(linha: String): void</li>
+    <li>- atualizarPaineis(): void</li>
+    <li>- moverJogadorAte(destino: Posicao): void</li>
+    <li>- executarUmPasso(proximaPosicao: Posicao): void</li>
+  </ul>
+</div>
+
+<div class="classe" id="PlantaCasa" data-x="1000" data-abaixo="Simulacao" data-w="430" data-espaco="70">
+  <div class="nome"><b>PlantaCasa</b></div>
+  <ul>
+    <li class="estatico">- VAZIO: char = ' '</li>
+    <li>- desenho: List&lt;String&gt;</li>
+    <li>- comodos: Map&lt;String, Posicao&gt;</li>
+  </ul>
+  <ul>
+    <li>+ PlantaCasa(nomeArquivo: String) «throws ArquivoCasaException»</li>
+    <li>+ getLargura(): int</li>
+    <li>+ getAltura(): int</li>
+    <li>+ criarItem(x: int, y: int): ItemMapa</li>
+    <li>+ getNomesComodos(): Set&lt;String&gt;</li>
+    <li>+ getPosicaoComodo(nome: String): Posicao</li>
+    <li>- carregarDados(nomeArquivo: String): List&lt;String[]&gt;</li>
+    <li>- validarDesenho(): void</li>
+    <li>- adicionarComodo(campos: String[]): void</li>
+  </ul>
+</div>
+
+<div class="classe interface" id="OuvinteComando" data-x="560" data-y="110" data-w="300">
+  <div class="nome"><span class="estereotipo">«interface»</span><b>OuvinteComando</b></div>
+  <ul>
+    <li>+ comandoDigitado(linha: String): void</li>
+  </ul>
+</div>
+
+<div class="classe" id="HeuristicaAEstrela" data-x="560" data-abaixo="OuvinteComando" data-w="370" data-espaco="230">
+  <div class="nome"><b>HeuristicaAEstrela</b></div>
+  <ul>
+    <li>- mapa: Mapa</li>
+  </ul>
+  <ul>
+    <li>+ HeuristicaAEstrela(mapa: Mapa)</li>
+    <li>+ encontrarCaminho(origem: Posicao,</li>
+    <li>&nbsp;&nbsp;&nbsp;&nbsp;destino: Posicao): List&lt;Posicao&gt;</li>
+    <li>- reconstruirCaminho(no: No): List&lt;Posicao&gt;</li>
+    <li>- distanciaManhattan(a: Posicao, b: Posicao): int</li>
+    <li>- obterVizinhos(posicao: Posicao): List&lt;Posicao&gt;</li>
+  </ul>
+</div>
+
+<div class="classe" id="Mapa" data-x="560" data-abaixo="HeuristicaAEstrela" data-w="370">
+  <div class="nome"><b>Mapa</b></div>
+  <ul>
+    <li>- cenario: ItemMapa[][]</li>
+    <li>- jogador: Jogador</li>
+    <li>- largura: int</li>
+    <li>- altura: int</li>
+  </ul>
+  <ul>
+    <li>+ Mapa(planta: PlantaCasa)</li>
+    <li>+ adicionarJogador(jogador: Jogador): void</li>
+    <li>+ removerJogador(): void</li>
+    <li>+ getJogador(): Jogador</li>
+    <li>+ getItem(x: int, y: int): ItemMapa</li>
+    <li>+ getLargura(): int</li>
+    <li>+ getAltura(): int</li>
+    <li>+ podePassar(x: int, y: int): boolean</li>
+    <li>+ estaDentro(x: int, y: int): boolean</li>
+  </ul>
+</div>
+
+<div class="classe abstrata" id="ItemMapa" data-x="560" data-abaixo="Mapa,No,Posicao" data-w="370">
+  <div class="nome"><span class="estereotipo">{abstract}</span><b>ItemMapa</b></div>
+  <ul>
+    <li>- posicao: Posicao</li>
+  </ul>
+  <ul>
+    <li># ItemMapa(posicao: Posicao)</li>
+    <li>+ getPosicao(): Posicao</li>
+    <li># setPosicao(posicao: Posicao): void</li>
+    <li class="abstrato">+ bloqueiaPassagem(): boolean</li>
+    <li class="abstrato">+ getSimbolo(): char</li>
+  </ul>
+</div>
+
+<div class="classe" id="JanelaSimulacao" data-x="50" data-y="110" data-w="440">
+  <div class="nome"><b>JanelaSimulacao</b><span class="extra">extends JFrame</span></div>
+  <ul>
+    <li>- mapa: Mapa</li>
+    <li>- visaoMapa: VisaoMapa</li>
+    <li>- rotuloTentativas: JLabel</li>
+    <li>- rotuloDurabilidade: JLabel</li>
+    <li>- areaDicas: JTextArea</li>
+    <li>- areaMensagens: JTextArea</li>
+    <li>- campoComando: JTextField</li>
+    <li>- imagens: Map&lt;Character, Image&gt;</li>
+  </ul>
+  <ul>
+    <li>+ JanelaSimulacao(mapa: Mapa)</li>
+    <li>+ atualizar(): void</li>
+    <li>+ mostrarMensagem(mensagem: String): void</li>
+    <li>+ mostrarTentativas(tentativas: int): void</li>
+    <li>+ mostrarDurabilidadeChave(texto: String): void</li>
+    <li>+ mostrarDicas(dicas: List&lt;String&gt;): void</li>
+    <li>+ aoDigitarComando(ouvinte: OuvinteComando): void</li>
+    <li>+ habilitarComando(habilitado: boolean): void</li>
+    <li>- criarPainelSituacao(): JPanel</li>
+    <li>- criarPainelDicas(): JPanel</li>
+    <li>- criarPainelMensagens(): JPanel</li>
+    <li>- redesenharMapa(): void</li>
+    <li>- criarImagem(simbolo: char): Image</li>
+  </ul>
+</div>
+
+<div class="classe" id="VisaoMapa" data-x="50" data-abaixo="JanelaSimulacao" data-w="440" data-espaco="60">
+  <div class="nome"><b>VisaoMapa</b><span class="extra">classe interna de JanelaSimulacao · extends JPanel</span></div>
+  <ul>
+    <li>- xScale: int</li>
+    <li>- yScale: int</li>
+    <li>- imagemMapa: Image</li>
+  </ul>
+  <ul>
+    <li>+ preparePaint(): boolean</li>
+    <li>+ desenharImagem(x: int, y: int, image: Image): void</li>
+    <li>+ paintComponent(g: Graphics): void</li>
+  </ul>
+</div>
+
+<div class="classe" id="No" data-x="50" data-abaixo="VisaoMapa" data-w="250" data-espaco="70">
+  <div class="nome"><b>No</b></div>
+  <ul>
+    <li>- posicao: Posicao</li>
+    <li>- pai: No</li>
+    <li>- custoG: int</li>
+    <li>- custoH: int</li>
+  </ul>
+  <ul>
+    <li>+ getPosicao(): Posicao</li>
+    <li>+ getPai(): No</li>
+    <li>+ getCustoG(): int</li>
+    <li>+ getCustoH(): int</li>
+    <li>+ getCustoF(): int</li>
+  </ul>
+</div>
+
+<div class="classe" id="Posicao" data-x="330" data-abaixo="VisaoMapa" data-w="190" data-espaco="70">
+  <div class="nome"><b>Posicao</b></div>
+  <ul>
+    <li>- x: int</li>
+    <li>- y: int</li>
+  </ul>
+  <ul>
+    <li>+ getX(): int</li>
+    <li>+ getY(): int</li>
+    <li>+ equals(obj: Object): boolean</li>
+    <li>+ hashCode(): int</li>
+    <li>+ toString(): String</li>
+  </ul>
+</div>
+
+<div class="classe" id="Parede" data-x="300" data-abaixo="ItemMapa,PlantaCasa" data-w="230">
+  <div class="nome"><b>Parede</b></div>
+  <ul><li class="estatico">+ SIMBOLO: char = '#'</li></ul>
+  <ul>
+    <li>+ bloqueiaPassagem(): boolean</li>
+    <li>+ getSimbolo(): char</li>
+  </ul>
+</div>
+
+<div class="classe" id="Letra" data-x="600" data-abaixo="ItemMapa,PlantaCasa" data-w="230">
+  <div class="nome"><b>Letra</b></div>
+  <ul><li>- letra: char</li></ul>
+  <ul>
+    <li>+ bloqueiaPassagem(): boolean</li>
+    <li>+ getSimbolo(): char</li>
+  </ul>
+</div>
+
+<div class="classe" id="Jogador" data-x="900" data-abaixo="ItemMapa,PlantaCasa" data-w="270">
+  <div class="nome"><b>Jogador</b></div>
+  <ul><li class="estatico">+ SIMBOLO: char = '@'</li></ul>
+  <ul>
+    <li>+ moverPara(novaPosicao: Posicao): void</li>
+    <li>+ bloqueiaPassagem(): boolean</li>
+    <li>+ getSimbolo(): char</li>
+  </ul>
+</div>
+
+<!-- =================== Pacote World of Zuul =================== -->
+
+<div class="classe" id="Programa" data-x="1580" data-y="110" data-w="260">
+  <div class="nome"><b>Programa</b></div>
+  <ul></ul>
+  <ul>
+    <li>- Programa()</li>
+    <li class="estatico">+ main(args: String[]): void</li>
+  </ul>
+</div>
+
+<div class="classe interface" id="ObservadorJogo" data-x="1580" data-abaixo="Programa" data-w="400">
+  <div class="nome"><span class="estereotipo">«interface»</span><b>ObservadorJogo</b></div>
+  <ul>
+    <li>+ exibirMensagem(texto: String): void</li>
+    <li>+ aoMudarDeAmbiente(nomeAmbiente: String): void</li>
+  </ul>
+</div>
+
+<div class="classe" id="Jogo" data-x="1580" data-abaixo="ObservadorJogo" data-w="470">
+  <div class="nome"><b>Jogo</b></div>
+  <ul>
+    <li class="estatico">- ARQUIVO_CASA: String = "casa.txt"</li>
+    <li class="estatico">- ARQUIVO_GABARITO: String = "gabarito.txt"</li>
+    <li class="estatico">- QUANTIDADE_DICAS: int = 2</li>
+    <li class="estatico">- DURABILIDADE_MINIMA/MAXIMA: int = 1/10</li>
+    <li class="estatico">- TENTATIVAS_MINIMAS/MAXIMAS: int = 10/30</li>
+    <li>- analisador: Analisador</li>
+    <li>- sorteador: Random</li>
+    <li>- ambientes: Map&lt;String, Ambiente&gt;</li>
+    <li>- ambienteInicial: Ambiente</li>
+    <li>- jogador: Explorador</li>
+    <li>- observador: ObservadorJogo</li>
+    <li>- terminado: boolean</li>
+    <li>- arquivoGabarito: String</li>
+    <li>- ambienteTesouro: Ambiente</li>
+    <li>- dicas: Map&lt;Ambiente, Dica&gt;</li>
+    <li>- ambienteChave: Ambiente</li>
+    <li>- durabilidadeChave: int</li>
+  </ul>
+  <ul>
+    <li>+ Jogo(observador: ObservadorJogo) «throws ArquivoCasaException»</li>
+    <li>+ iniciar(): void</li>
+    <li>+ executarComando(linha: String): boolean</li>
+    <li>+ estaTerminado(): boolean</li>
+    <li>+ getNomeAmbienteAtual(): String</li>
+    <li>+ getTentativasRestantes(): int</li>
+    <li>+ temChaveMestra(): boolean</li>
+    <li>+ getDurabilidadeChaveMestra(): int</li>
+    <li>+ getDicasEncontradas(): List&lt;String&gt;</li>
+    <li>- criarAmbientes(nomeArquivo: String): void</li>
+    <li>- sortearPartida(): void</li>
+    <li>- gravarGabarito(nomeArquivo: String): void</li>
+    <li>- processarComando(comando: Comando): boolean</li>
+    <li>- irParaAmbiente(comando: Comando): void</li>
+    <li>- usarChaveMestra(comando: Comando): void</li>
+    <li>- atravessar(porta: Porta): void</li>
+    <li>- explodir(): boolean</li>
+  </ul>
+</div>
+
+<div class="classe externa" id="Exception" data-x="2130" data-abaixo="Tesouro,Dica,ChaveMestra" data-w="230" data-espaco="70">
+  <div class="nome"><b>Exception</b><span class="extra">java.lang</span></div>
+</div>
+
+<div class="classe excecao" id="ArquivoCasaException" data-x="1580" data-abaixo="Tesouro,Dica,ChaveMestra" data-w="420" data-espaco="70">
+  <div class="nome"><b>ArquivoCasaException</b></div>
+  <ul><li class="estatico">- serialVersionUID: long = 1L</li></ul>
+  <ul>
+    <li>+ ArquivoCasaException(mensagem: String)</li>
+    <li>+ ArquivoCasaException(mensagem: String, causa: Throwable)</li>
+  </ul>
+</div>
+
+<div class="classe" id="Analisador" data-x="2130" data-y="110" data-w="300">
+  <div class="nome"><b>Analisador</b></div>
+  <ul><li>- palavrasDeComando: PalavrasComando</li></ul>
+  <ul>
+    <li>+ analisar(linha: String): Comando</li>
+    <li>+ getComandosValidos(): String</li>
+  </ul>
+</div>
+
+<div class="classe" id="PalavrasComando" data-x="2130" data-abaixo="Analisador" data-w="300">
+  <div class="nome"><b>PalavrasComando</b></div>
+  <ul><li class="estatico">- comandosValidos: String[]</li></ul>
+  <ul>
+    <li>+ ehComando(umaString: String): boolean</li>
+    <li>+ getComandosValidos(): String</li>
+  </ul>
+</div>
+
+<div class="classe" id="Comando" data-x="2520" data-y="110" data-w="330">
+  <div class="nome"><b>Comando</b></div>
+  <ul>
+    <li>- palavraDeComando: String</li>
+    <li>- segundaPalavra: String</li>
+  </ul>
+  <ul>
+    <li>+ Comando(primeiraPalavra: String, segundaPalavra: String)</li>
+    <li>+ getPalavraDeComando(): String</li>
+    <li>+ getSegundaPalavra(): String</li>
+    <li>+ ehDesconhecido(): boolean</li>
+    <li>+ temSegundaPalavra(): boolean</li>
+  </ul>
+</div>
+
+<div class="classe" id="Ambiente" data-x="2130" data-abaixo="PalavrasComando,Comando" data-w="360" data-espaco="80">
+  <div class="nome"><b>Ambiente</b></div>
+  <ul>
+    <li>- nome: String</li>
+    <li>- descricao: String</li>
+    <li>- saidas: HashMap&lt;String, Porta&gt;</li>
+    <li>- item: Item</li>
+    <li>- visitado: boolean</li>
+  </ul>
+  <ul>
+    <li>+ Ambiente(nome: String, descricao: String)</li>
+    <li>+ ajustarSaida(direcao: String, porta: Porta): void</li>
+    <li>+ getSaida(direcao: String): Porta</li>
+    <li>+ getNome(): String</li>
+    <li>+ getDescricao(): String</li>
+    <li>+ getDescricaoLonga(): String</li>
+    <li>+ getItem(): Item</li>
+    <li>+ colocarItem(item: Item): void</li>
+    <li>+ removerItem(): void</li>
+    <li>+ temTesouro(): boolean</li>
+    <li>+ registrarVisita(): boolean</li>
+  </ul>
+</div>
+
+<div class="classe" id="Porta" data-x="2560" data-abaixo="PalavrasComando,Comando" data-w="320" data-espaco="80">
+  <div class="nome"><b>Porta</b></div>
+  <ul>
+    <li class="estatico">- CHANCE_EMPERRAR: double = 0.5</li>
+    <li>- ladoA: Ambiente</li>
+    <li>- ladoB: Ambiente</li>
+    <li>- sorteador: Random</li>
+    <li>- estado: EstadoPorta</li>
+  </ul>
+  <ul>
+    <li>+ Porta(ladoA: Ambiente, ladoB: Ambiente,</li>
+    <li>&nbsp;&nbsp;&nbsp;&nbsp;sorteador: Random)</li>
+    <li>+ tentarAbrir(): boolean</li>
+    <li>+ getEstado(): EstadoPorta</li>
+    <li>+ getOutroLado(origem: Ambiente): Ambiente</li>
+  </ul>
+</div>
+
+<div class="classe enum" id="EstadoPorta" data-x="2600" data-abaixo="Porta" data-w="240" data-espaco="60">
+  <div class="nome"><span class="estereotipo">«enumeration»</span><b>EstadoPorta</b></div>
+  <ul>
+    <li>FUNCIONANDO</li>
+    <li>EMPERRADA</li>
+  </ul>
+  <ul>
+    <li>- descricao: String</li>
+    <li>+ toString(): String</li>
+  </ul>
+</div>
+
+<div class="classe" id="Explorador" data-x="1580" data-abaixo="Jogo" data-w="470">
+  <div class="nome"><b>Explorador</b></div>
+  <ul>
+    <li>- ambienteAtual: Ambiente</li>
+    <li>- tentativasRestantes: int</li>
+    <li>- explosivos: int</li>
+    <li>- chaveMestra: ChaveMestra</li>
+    <li>- dicas: List&lt;Dica&gt;</li>
+  </ul>
+  <ul>
+    <li>+ Explorador(inicio: Ambiente, tentativas: int)</li>
+    <li>+ getAmbienteAtual(): Ambiente</li>
+    <li>+ moverPara(ambiente: Ambiente): void</li>
+    <li>+ getTentativasRestantes(): int</li>
+    <li>+ gastarTentativa(): void</li>
+    <li>+ temExplosivo(): boolean</li>
+    <li>+ usarExplosivo(): void</li>
+    <li>+ guardarChaveMestra(chave: ChaveMestra): void</li>
+    <li>+ temChaveMestra(): boolean</li>
+    <li>+ usarChaveMestra(): int</li>
+    <li>+ getDurabilidadeChaveMestra(): int</li>
+    <li>+ guardarDica(dica: Dica): void</li>
+    <li>+ getDicasEncontradas(): List&lt;String&gt;</li>
+    <li>+ getDescricaoMochila(): String</li>
+  </ul>
+</div>
+
+<div class="classe abstrata" id="Item" data-x="2160" data-abaixo="Ambiente,EstadoPorta" data-w="360">
+  <div class="nome"><span class="estereotipo">{abstract}</span><b>Item</b></div>
+  <ul></ul>
+  <ul>
+    <li># Item()</li>
+    <li class="abstrato">+ coletar(jogador: Explorador): String</li>
+    <li class="abstrato">+ getDescricao(): String</li>
+    <li>+ ehTesouro(): boolean</li>
+  </ul>
+</div>
+
+<div class="classe" id="Tesouro" data-x="1900" data-abaixo="Item,Explorador" data-w="290">
+  <div class="nome"><b>Tesouro</b></div>
+  <ul></ul>
+  <ul>
+    <li>+ coletar(jogador: Explorador): String</li>
+    <li>+ getDescricao(): String</li>
+    <li>+ ehTesouro(): boolean</li>
+  </ul>
+</div>
+
+<div class="classe" id="Dica" data-x="2230" data-abaixo="Item,Explorador" data-w="290">
+  <div class="nome"><b>Dica</b></div>
+  <ul><li>- semTesouro: Ambiente</li></ul>
+  <ul>
+    <li>+ coletar(jogador: Explorador): String</li>
+    <li>+ getMensagem(): String</li>
+    <li>+ getDescricao(): String</li>
+  </ul>
+</div>
+
+<div class="classe" id="ChaveMestra" data-x="2560" data-abaixo="Item,Explorador" data-w="300">
+  <div class="nome"><b>ChaveMestra</b></div>
+  <ul><li>- durabilidade: int</li></ul>
+  <ul>
+    <li>+ coletar(jogador: Explorador): String</li>
+    <li>+ getDescricao(): String</li>
+    <li>+ usar(): void</li>
+    <li>+ getDurabilidade(): int</li>
+    <li>+ estaQuebrada(): boolean</li>
+  </ul>
+</div>
+
+<div id="legenda">
+  <h3>Legenda</h3>
+  <table>
+    <tr><td><svg width="70" height="16"><line x1="2" y1="8" x2="56" y2="8" stroke="#222" stroke-width="1.6"/><polygon points="56,2 68,8 56,14" fill="#fff" stroke="#222" stroke-width="1.6"/></svg></td><td>herança (extends)</td></tr>
+    <tr><td><svg width="70" height="16"><line x1="2" y1="8" x2="56" y2="8" stroke="#222" stroke-width="1.6" stroke-dasharray="6,4"/><polygon points="56,2 68,8 56,14" fill="#fff" stroke="#222" stroke-width="1.6"/></svg></td><td>realização (implements)</td></tr>
+    <tr><td><svg width="70" height="16"><line x1="2" y1="8" x2="66" y2="8" stroke="#222" stroke-width="1.6"/><polyline points="56,2 67,8 56,14" fill="none" stroke="#222" stroke-width="1.6"/></svg></td><td>associação (atributo)</td></tr>
+    <tr><td><svg width="70" height="16"><polygon points="2,8 10,3 18,8 10,13" fill="#222" stroke="#222" stroke-width="1.4"/><line x1="18" y1="8" x2="66" y2="8" stroke="#222" stroke-width="1.6"/></svg></td><td>composição (parte criada e guardada pelo todo)</td></tr>
+    <tr><td><svg width="70" height="16"><line x1="2" y1="8" x2="66" y2="8" stroke="#222" stroke-width="1.6" stroke-dasharray="6,4"/><polyline points="56,2 67,8 56,14" fill="none" stroke="#222" stroke-width="1.6"/></svg></td><td>dependência (usa / cria / lança)</td></tr>
+  </table>
+  <p>Visibilidade: + público, - privado, # protegido. Membros <span class="estatico">sublinhados</span> são estáticos;
+     em <i>itálico</i>, abstratos. Alguns métodos privados auxiliares foram omitidos.</p>
+</div>
+
+<svg id="linhas" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="triangulo" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+      <polygon points="1,1 13,7 1,13" fill="#fff" stroke="#222" stroke-width="1.5"/>
+    </marker>
+    <marker id="seta" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto">
+      <polyline points="1,1 13,7 1,13" fill="none" stroke="#222" stroke-width="1.5"/>
+    </marker>
+    <marker id="losango" viewBox="0 0 20 12" refX="1" refY="6" markerWidth="20" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <polygon points="1,6 10,1 19,6 10,11" fill="#222" stroke="#222" stroke-width="1.2"/>
+    </marker>
+  </defs>
+</svg>
+
+<script>
+// tipo: heranca | realizacao | associacao | composicao | dependencia
+// rotulo: texto no meio do maior trecho da linha; mult: multiplicidade perto do destino
+// via: pontos intermediarios {x, y}. Cada coordenada e um numero, "fundo+N"
+// (N pixels abaixo da caixa mais baixa) ou [id, fracao, deslocamento] (posicao relativa a uma caixa).
+var RELACOES = [
+  // ---- GUI
+  {de: "Principal", para: "Simulacao", tipo: "dependencia", rotulo: "«cria»"},
+  {de: "Simulacao", para: "JanelaSimulacao", tipo: "associacao", mult: "1",
+   via: [{x: 760, y: ["Simulacao", 0.22]}, {x: 760, y: ["JanelaSimulacao", 0.45]}]},
+  {de: "Simulacao", para: "OuvinteComando", tipo: "dependencia", rotulo: "«cria (classe anônima)»"},
+  {de: "Simulacao", para: "HeuristicaAEstrela", tipo: "associacao", mult: "1"},
+  {de: "Simulacao", para: "Mapa", tipo: "associacao", mult: "1",
+   via: [{x: 960, y: ["Simulacao", 0.9]}, {x: 960, y: ["Mapa", 0.3]}]},
+  {de: "Simulacao", para: "PlantaCasa", tipo: "associacao", mult: "1"},
+  {de: "Simulacao", para: "Jogador", tipo: "associacao", mult: "1",
+   via: [{x: 1470, y: ["Simulacao", 0.95]}, {x: 1470, y: ["Jogador", 0.5]}]},
+  {de: "JanelaSimulacao", para: "OuvinteComando", tipo: "dependencia", rotulo: "«usa»"},
+  {de: "JanelaSimulacao", para: "VisaoMapa", tipo: "composicao", mult: "1"},
+  {de: "JanelaSimulacao", para: "Mapa", tipo: "associacao", mult: "1",
+   via: [{x: ["JanelaSimulacao", 1, 0], y: ["JanelaSimulacao", 0.85]}, {x: 520, y: ["JanelaSimulacao", 0.85]}, {x: 520, y: ["Mapa", 0.6]}]},
+  {de: "HeuristicaAEstrela", para: "Mapa", tipo: "associacao", mult: "1"},
+  {de: "HeuristicaAEstrela", para: "No", tipo: "dependencia", rotulo: "«cria»",
+   via: [{x: 540, y: ["HeuristicaAEstrela", 0.5]}, {x: 540, y: ["No", 0, -30]}, {x: ["No", 0.5], y: ["No", 0, -30]}]},
+  {de: "No", para: "Posicao", tipo: "associacao", mult: "1"},
+  {de: "Mapa", para: "PlantaCasa", tipo: "dependencia", rotulo: "«lê»"},
+  {de: "Mapa", para: "ItemMapa", tipo: "composicao", mult: "0..*", rotulo: "cenario"},
+  {de: "PlantaCasa", para: "ItemMapa", tipo: "dependencia", rotulo: "«cria»"},
+  {de: "ItemMapa", para: "Posicao", tipo: "associacao", mult: "1"},
+  {de: "Parede", para: "ItemMapa", tipo: "heranca"},
+  {de: "Letra", para: "ItemMapa", tipo: "heranca"},
+  {de: "Jogador", para: "ItemMapa", tipo: "heranca"},
+  {de: "Mapa", para: "Jogador", tipo: "associacao", mult: "0..1", rotulo: "jogador",
+   via: [{x: ["Mapa", 1, 0], y: ["Mapa", 0.75]}, {x: ["Jogador", 0.15], y: ["Mapa", 0.75]}]},
+  // ---- entre os pacotes
+  {de: "Programa", para: "Principal", tipo: "dependencia", rotulo: "«chama main»"},
+  {de: "Simulacao", para: "ObservadorJogo", tipo: "realizacao"},
+  {de: "Simulacao", para: "Jogo", tipo: "associacao", mult: "1"},
+  {de: "PlantaCasa", para: "ArquivoCasaException", tipo: "dependencia", rotulo: "«lança»",
+   via: [{x: 1500, y: ["PlantaCasa", 0.6]}, {x: 1500, y: ["ArquivoCasaException", 0.6]}]},
+  // ---- World of Zuul
+  {de: "Jogo", para: "ObservadorJogo", tipo: "associacao", mult: "1"},
+  {de: "Jogo", para: "Analisador", tipo: "associacao", mult: "1"},
+  {de: "Jogo", para: "Ambiente", tipo: "composicao", mult: "1..*", rotulo: "ambientes"},
+  {de: "Jogo", para: "Explorador", tipo: "associacao", mult: "1", rotulo: "jogador"},
+  {de: "Jogo", para: "ArquivoCasaException", tipo: "dependencia", rotulo: "«lança»",
+   via: [{x: 1535, y: ["Jogo", 0.4]}, {x: 1535, y: ["ArquivoCasaException", 0.3]}]},
+  {de: "Analisador", para: "PalavrasComando", tipo: "associacao", mult: "1"},
+  {de: "Analisador", para: "Comando", tipo: "dependencia", rotulo: "«cria»"},
+  {de: "ArquivoCasaException", para: "Exception", tipo: "heranca"},
+  {de: "Ambiente", para: "Porta", tipo: "associacao", mult: "0..*", rotulo: "saidas"},
+  {de: "Porta", para: "Ambiente", tipo: "associacao", mult: "2",
+   via: [{x: ["Ambiente", 1, 1], y: ["Porta", 0.8]}]},
+  {de: "Porta", para: "EstadoPorta", tipo: "associacao", mult: "1"},
+  {de: "Ambiente", para: "Item", tipo: "associacao", mult: "0..1"},
+  {de: "Explorador", para: "Ambiente", tipo: "associacao", mult: "1", rotulo: "ambienteAtual"},
+  {de: "Explorador", para: "ChaveMestra", tipo: "associacao", mult: "0..1",
+   via: [{x: ["Explorador", 1, 0], y: ["Explorador", 0.93]}, {x: ["ChaveMestra", 0.3], y: ["Explorador", 0.93]}]},
+  {de: "Explorador", para: "Dica", tipo: "associacao", mult: "0..*", rotulo: "dicas",
+   via: [{x: ["Explorador", 1, 0], y: ["Explorador", 0.86]}, {x: ["Dica", 0.3], y: ["Explorador", 0.86]}]},
+  {de: "Dica", para: "Ambiente", tipo: "associacao", mult: "1", rotulo: "semTesouro",
+   via: [{x: ["Dica", 1, 20], y: ["Dica", 0.25]}, {x: ["Dica", 1, 20], y: ["Item", 0, -25]}, {x: ["Ambiente", 0.15], y: ["Item", 0, -25]}]},
+  {de: "Tesouro", para: "Item", tipo: "heranca"},
+  {de: "Dica", para: "Item", tipo: "heranca"},
+  {de: "ChaveMestra", para: "Item", tipo: "heranca"}
+];
+
+var ESPACO = 55;     // distancia vertical padrao entre caixas empilhadas
+var MARGEM = 40;     // margem da pagina
+
+function caixa(id) {
+  var el = document.getElementById(id);
+  if (!el) throw new Error("caixa inexistente: " + id);
+  return {el: el, x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight,
+          cx: el.offsetLeft + el.offsetWidth / 2, cy: el.offsetTop + el.offsetHeight / 2};
+}
+
+// 1) posiciona as caixas: data-y fixo ou abaixo das caixas de data-abaixo
+//    (repete ate todas estarem posicionadas, pois uma caixa pode depender de outra declarada depois)
+function posicionar() {
+  var pendentes = Array.prototype.slice.call(document.querySelectorAll(".classe"));
+  var feitas = {};
+  while (pendentes.length) {
+    var resto = [];
+    pendentes.forEach(function (el) {
+      el.style.left = el.dataset.x + "px";
+      el.style.width = el.dataset.w + "px";
+      if (!el.dataset.abaixo) {
+        el.style.top = el.dataset.y + "px";
+        feitas[el.id] = true;
+        return;
+      }
+      var ids = el.dataset.abaixo.split(",");
+      if (!ids.every(function (i) { return feitas[i]; })) { resto.push(el); return; }
+      var y = 0;
+      ids.forEach(function (i) { var c = caixa(i); y = Math.max(y, c.y + c.h); });
+      el.style.top = (y + (el.dataset.espaco ? Number(el.dataset.espaco) : ESPACO)) + "px";
+      feitas[el.id] = true;
+    });
+    if (resto.length === pendentes.length) throw new Error("dependencia circular no layout");
+    pendentes = resto;
+  }
+}
+
+// 2) moldura de cada pacote em volta das suas classes
+function emoldurar(idPacote, ids) {
+  var minX = 1e9, minY = 1e9, maxX = 0, maxY = 0;
+  ids.forEach(function (i) {
+    var c = caixa(i);
+    minX = Math.min(minX, c.x); minY = Math.min(minY, c.y);
+    maxX = Math.max(maxX, c.x + c.w); maxY = Math.max(maxY, c.y + c.h);
+  });
+  var p = document.getElementById(idPacote);
+  p.style.left = (minX - 25) + "px"; p.style.top = (minY - 25) + "px";
+  p.style.width = (maxX - minX + 50) + "px"; p.style.height = (maxY - minY + 50) + "px";
+}
+
+function fundo() {
+  var y = 0;
+  document.querySelectorAll(".classe").forEach(function (el) { y = Math.max(y, el.offsetTop + el.offsetHeight); });
+  return y;
+}
+
+function coord(spec, eixo) {
+  if (typeof spec === "number") return spec;
+  if (typeof spec === "string") return fundo() + Number(spec.split("+")[1] || 0);
+  var c = caixa(spec[0]);
+  var desloc = spec[2] || 0;
+  return eixo === "x" ? c.x + c.w * spec[1] + desloc : c.y + c.h * spec[1] + desloc;
+}
+
+// ponto onde a reta do centro da caixa ate (px, py) cruza a borda
+function borda(c, px, py) {
+  var dx = px - c.cx, dy = py - c.cy;
+  if (dx === 0 && dy === 0) return [c.cx, c.cy];
+  var sx = dx !== 0 ? (c.w / 2) / Math.abs(dx) : Infinity;
+  var sy = dy !== 0 ? (c.h / 2) / Math.abs(dy) : Infinity;
+  var s = Math.min(sx, sy);
+  return [c.cx + dx * s, c.cy + dy * s];
+}
+
+// ponta reta: sai da caixa na direcao do primeiro/ultimo ponto intermediario
+function pontaReta(c, p) {
+  if (p[0] >= c.x && p[0] <= c.x + c.w) return [p[0], p[1] > c.cy ? c.y + c.h : c.y];
+  return [p[0] < c.x ? c.x : c.x + c.w, p[1]];
+}
+
+function desenhar() {
+  var svg = document.getElementById("linhas");
+  var NS = "http://www.w3.org/2000/svg";
+  RELACOES.forEach(function (r) {
+    var a = caixa(r.de), b = caixa(r.para);
+    var meio = (r.via || []).map(function (v) { return [coord(v.x, "x"), coord(v.y, "y")]; });
+    var p0, p1;
+    if (meio.length) {
+      p0 = pontaReta(a, meio[0]);
+      p1 = pontaReta(b, meio[meio.length - 1]);
+      // ponto intermediario na propria borda: nao repete
+      if (Math.abs(meio[0][0] - p0[0]) < 0.5 && Math.abs(meio[0][1] - p0[1]) < 0.5) meio.shift();
+    } else {
+      p0 = borda(a, b.cx, b.cy);
+      p1 = borda(b, a.cx, a.cy);
+    }
+    var pontos = [p0].concat(meio, [p1]);
+    var linha = document.createElementNS(NS, "polyline");
+    linha.setAttribute("points", pontos.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "));
+    linha.setAttribute("fill", "none");
+    linha.setAttribute("stroke", "#222");
+    linha.setAttribute("stroke-width", "1.5");
+    if (r.tipo === "realizacao" || r.tipo === "dependencia") linha.setAttribute("stroke-dasharray", "7,5");
+    if (r.tipo === "heranca" || r.tipo === "realizacao") linha.setAttribute("marker-end", "url(#triangulo)");
+    if (r.tipo === "associacao" || r.tipo === "dependencia") linha.setAttribute("marker-end", "url(#seta)");
+    if (r.tipo === "composicao") linha.setAttribute("marker-start", "url(#losango)");
+    svg.appendChild(linha);
+
+    // rotulo no meio do maior trecho; multiplicidade perto do destino
+    var k = 0, maior = -1;
+    for (var i = 0; i < pontos.length - 1; i++) {
+      var d = Math.hypot(pontos[i + 1][0] - pontos[i][0], pontos[i + 1][1] - pontos[i][1]);
+      if (d > maior) { maior = d; k = i; }
+    }
+    if (r.rotulo) {
+      var vertical = Math.abs(pontos[k + 1][0] - pontos[k][0]) < 1;
+      texto(svg, (pontos[k][0] + pontos[k + 1][0]) / 2 + (vertical ? 6 : 0),
+            (pontos[k][1] + pontos[k + 1][1]) / 2 - (vertical ? 0 : 6), r.rotulo, vertical ? "start" : "middle");
+    }
+    if (r.mult) {
+      var q = pontos[pontos.length - 2], f = pontos[pontos.length - 1];
+      var len = Math.hypot(f[0] - q[0], f[1] - q[1]) || 1;
+      var ux = (f[0] - q[0]) / len, uy = (f[1] - q[1]) / len;
+      texto(svg, f[0] - ux * 24 - uy * 13, f[1] - uy * 24 + ux * 13 + 4, r.mult, "middle");
+    }
+  });
+}
+
+function texto(svg, x, y, conteudo, ancora) {
+  var t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+  t.setAttribute("x", x.toFixed(1)); t.setAttribute("y", y.toFixed(1));
+  t.setAttribute("text-anchor", ancora);
+  t.textContent = conteudo;
+  svg.appendChild(t);
+}
+
+function paginar() {
+  var maxX = 0, maxY = 0;
+  document.querySelectorAll(".classe, .pacote, #legenda").forEach(function (el) {
+    maxX = Math.max(maxX, el.offsetLeft + el.offsetWidth);
+    maxY = Math.max(maxY, el.offsetTop + el.offsetHeight);
+  });
+  maxX += MARGEM; maxY += MARGEM;
+  document.body.style.width = maxX + "px";
+  document.body.style.height = maxY + "px";
+  var svg = document.getElementById("linhas");
+  svg.setAttribute("width", maxX); svg.setAttribute("height", maxY);
+  var estilo = document.createElement("style");
+  estilo.textContent = "@page { size: " + maxX + "px " + maxY + "px; margin: 0; } html, body { overflow: hidden; }";
+  document.head.appendChild(estilo);
+}
+
+posicionar();
+emoldurar("pacote-gui", ["Principal", "Simulacao", "PlantaCasa", "OuvinteComando", "HeuristicaAEstrela", "Mapa",
+  "ItemMapa", "JanelaSimulacao", "VisaoMapa", "No", "Posicao", "Parede", "Letra", "Jogador"]);
+emoldurar("pacote-zuul", ["Programa", "ObservadorJogo", "Jogo", "ArquivoCasaException", "Exception", "Analisador",
+  "PalavrasComando", "Comando", "Ambiente", "Porta", "EstadoPorta", "Explorador", "Item", "Tesouro", "Dica", "ChaveMestra"]);
+// legenda embaixo do pacote GUI
+(function () {
+  var leg = document.getElementById("legenda");
+  var gui = document.getElementById("pacote-gui");
+  leg.style.left = "50px";
+  leg.style.top = (gui.offsetTop + gui.offsetHeight + 50) + "px";
+})();
+paginar();
+desenhar();
+</script>
+
+</body>
+</html>

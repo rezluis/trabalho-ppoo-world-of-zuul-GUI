@@ -1,0 +1,59 @@
+// Descricao da casa, lida pela simulacao grafica (GUI) e pelo World of Zuul.
+// Linhas que comecam com "//" e linhas em branco sao ignoradas.
+
+// Desenho da casa: '#' = parede, espaco = vazio,
+// qualquer outro caractere = letra de letreiro. Todas as linhas com o mesmo tamanho.
+[PLANTA]
+####################
+#      #    #      #
+#QUARTO1 C  QUARTO2#
+#      # O  #      #
+######## R  ########
+#      # R  #      #
+# WC1    E    WC2  #
+#      # D  #      #
+######## O  ########
+# SALA # R  #      #
+#JANTAR     COZINHA#
+#      #    #      #
+##     ######     ##
+#        #    AREA #
+#SALA TV #  SERVIÇO#
+#        #         #
+####################
+
+// nome;x;y;descricao
+// (x, y) e o ponto de referencia do comodo no desenho (nao pode ser parede).
+[AMBIENTES]
+Quarto 1;4;2;no quarto 1
+Quarto 2;16;2;no quarto 2
+WC 1;4;6;no banheiro 1
+WC 2;16;6;no banheiro 2
+Sala de Jantar;4;10;na sala de jantar
+Cozinha;16;10;na cozinha
+Sala de TV;4;14;na sala de TV
+Área de Serviço;16;14;na area de servico
+Corredor;9;6;no corredor
+
+// ambiente;direcao;ambiente de destino
+[SAIDAS]
+Corredor;noroeste;Quarto 1
+Corredor;nordeste;Quarto 2
+Corredor;oeste;WC 1
+Corredor;leste;WC 2
+Corredor;sudoeste;Sala de Jantar
+Corredor;sudeste;Cozinha
+Quarto 1;leste;Corredor
+Quarto 2;oeste;Corredor
+WC 1;leste;Corredor
+WC 2;oeste;Corredor
+Sala de Jantar;leste;Corredor
+Sala de Jantar;sul;Sala de TV
+Cozinha;oeste;Corredor
+Cozinha;sul;Área de Serviço
+Sala de TV;norte;Sala de Jantar
+Área de Serviço;norte;Cozinha
+
+// ambiente onde o jogo do World of Zuul comeca
+[INICIO]
+Sala de TV
